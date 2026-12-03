@@ -40,11 +40,14 @@ export default function Modules ({ moduleRenderer = null }) {
             moveModule={moveModule}
           >
             <ul className='modules'>
-              {(modules[column] ?? []).filter((module) => {
-                if (!module || !module.type) return false
-                if (!resolvedMode) return true
-                return !(module.hiddenInModes || []).includes(resolvedMode)
-              }).map((module, index) => {
+              {(modules[column] ?? [])
+                .map((module, index) => ({ module, index }))
+                .filter(({ module }) => {
+                  if (!module || !module.type) return false
+                  if (!resolvedMode) return true
+                  return !(module.hiddenInModes || []).includes(resolvedMode)
+                })
+                .map(({ module, index }) => {
                 const ModuleComponent =
                   availableModules[module.type] ?? availableModules.notfound
 
