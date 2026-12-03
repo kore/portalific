@@ -82,6 +82,10 @@ export default function Settings () {
                 <option value='default'>Default</option>
                 <option value='black'>Black Satin</option>
                 <option value='green'>Polished Nature</option>
+                <option value='slate'>Slate (cool dark)</option>
+                <option value='canvas'>Canvas (editorial)</option>
+                <option value='mocha'>Mocha (warm neutral)</option>
+                <option value='breeze'>Breeze (bright cool)</option>
               </select>
             </div>
           </div>

@@ -1,0 +1,130 @@
+// Mocha theme — warm neutral light
+// Café au lait base, roasted brown accent, muted terracotta highlights.
+// Fills the "warm but not green, not pastel" niche – neutral enough for
+// serious use without feeling grayscale.
+
+.theme--mocha {
+  --color-text: #3d2f24;
+  --color-bg: #f5efe8;
+  --color-error: #a94b3b;
+
+  --color-primary-100: #ecd9c6;
+  --color-primary-300: #c69b74;
+  --color-primary-500: #8b5a3c;
+  --color-primary-700: #5f3a25;
+  --color-primary-900: #3b2316;
+
+  --color-secondary-500: #a94b3b; // muted terracotta, used sparingly
+
+  --color-gray-100: #ebe3d7;
+  --color-gray-300: #d4c8b4;
+  --color-gray-500: #8a7e6c;
+  --color-gray-700: #4b4238;
+  --color-gray-900: #2a221a;
+
+  --color-red-100: #f3dcd7;
+  --color-red-500: #a94b3b;
+  --color-red-900: #5a2017;
+
+  --color-transparent: transparent;
+
+  --color-black-75: rgba(0, 0, 0, 0.75);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-25: rgba(0, 0, 0, 0.25);
+  --color-black-10: rgba(0, 0, 0, 0.08);
+
+  --color-white-80: rgba(245, 239, 232, 0.9);
+  --color-white-50: rgba(245, 239, 232, 0.6);
+  --color-white-20: rgba(245, 239, 232, 0.25);
+
+  --color-gray-900-50: rgba(42, 34, 26, 0.5);
+  --color-gray-900-10: rgba(42, 34, 26, 0.08);
+
+  --color-primary-500-30: rgba(139, 90, 60, 0.25);
+
+  --font-primary: ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+.theme--mocha {
+  color: var(--color-text);
+  font-family: var(--font-primary);
+
+  .theme-switcher {
+    display: none;
+  }
+
+  .layout {
+    background-color: var(--color-bg);
+
+    &__gradient {
+      display: none;
+    }
+  }
+
+  .header {
+    background-color: var(--color-gray-100);
+    border: 1px solid var(--color-gray-300);
+
+    &__title {
+      color: var(--color-primary-700);
+    }
+  }
+
+  .modules .module {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-gray-300);
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &:hover {
+      background-color: var(--color-gray-100);
+    }
+  }
+
+  .module__title,
+  .typography__heading--1,
+  .typography__heading--2 {
+    color: var(--color-primary-700);
+  }
+
+  .modules .module--clock .clock__time {
+    color: var(--color-primary-700);
+  }
+
+  .countdown__name,
+  .feed__source {
+    color: var(--color-secondary-500);
+  }
+
+  .feed__header {
+    background-color: var(--color-gray-100);
+    border-bottom: 1px solid var(--color-gray-300);
+  }
+
+  .button--primary {
+    background-color: var(--color-primary-500);
+    color: var(--color-bg);
+
+    &:hover {
+      background-color: var(--color-primary-700);
+    }
+  }
+}

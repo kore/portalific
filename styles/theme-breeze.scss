@@ -1,0 +1,132 @@
+// Breeze theme — bright cool blue
+// The light-cool counterpart to the warm-light trio. Very pale sky base,
+// crisp navy text, bright azure accent. Reads as a clean productivity
+// app – iCloud / Linear territory – without feeling corporate-cold.
+
+.theme--breeze {
+  --color-text: #0b2545;
+  --color-bg: #f1f6fb;
+  --color-error: #dc2626;
+
+  --color-primary-100: #dbeafe;
+  --color-primary-300: #60a5fa;
+  --color-primary-500: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-900: #1e3a8a;
+
+  // Cool, slightly blue-tinted grays so they sit on the sky bg
+  --color-gray-100: #e6edf5;
+  --color-gray-300: #c6d2e0;
+  --color-gray-500: #6b7a8f;
+  --color-gray-700: #334155;
+  --color-gray-900: #0f172a;
+
+  --color-red-100: #fee2e2;
+  --color-red-500: #dc2626;
+  --color-red-900: #7f1d1d;
+
+  --color-transparent: transparent;
+
+  --color-black-75: rgba(0, 0, 0, 0.75);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-25: rgba(0, 0, 0, 0.25);
+  --color-black-10: rgba(11, 37, 69, 0.08);
+
+  --color-white-80: rgba(255, 255, 255, 0.9);
+  --color-white-50: rgba(255, 255, 255, 0.6);
+  --color-white-20: rgba(255, 255, 255, 0.25);
+
+  --color-gray-900-50: rgba(15, 23, 42, 0.5);
+  --color-gray-900-10: rgba(15, 23, 42, 0.08);
+
+  --color-primary-500-30: rgba(37, 99, 235, 0.25);
+
+  --font-primary: ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}
+
+.theme--breeze {
+  color: var(--color-text);
+  font-family: var(--font-primary);
+
+  .theme-switcher {
+    display: none;
+  }
+
+  .layout {
+    background-color: var(--color-bg);
+
+    &__gradient {
+      display: none;
+    }
+  }
+
+  .header {
+    background-color: var(--color-white-80);
+    border: 1px solid var(--color-gray-300);
+
+    &__title {
+      color: var(--color-primary-700);
+    }
+  }
+
+  .modules .module {
+    background-color: #ffffff;
+    border: 1px solid var(--color-gray-300);
+    box-shadow: 0 1px 2px var(--color-gray-900-10);
+    backdrop-filter: none;
+
+    &:hover {
+      box-shadow: 0 2px 8px var(--color-gray-900-10);
+    }
+  }
+
+  .module__title,
+  .typography__heading--1,
+  .typography__heading--2 {
+    color: var(--color-primary-700);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .clock__time,
+  .countdown__name,
+  .feed__source {
+    color: var(--color-primary-500);
+  }
+
+  .todo-list__checkbox-icon {
+    color: var(--color-primary-500);
+  }
+
+  .feed__header {
+    background-color: var(--color-gray-100);
+    border-bottom: 1px solid var(--color-gray-300);
+  }
+
+  .button--primary {
+    background-color: var(--color-primary-500);
+    color: #ffffff;
+
+    &:hover {
+      background-color: var(--color-primary-700);
+    }
+  }
+}

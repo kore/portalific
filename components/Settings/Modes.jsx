@@ -16,7 +16,11 @@ const THEME_OPTIONS = [
   { value: '', label: '— inherit —' },
   { value: 'default', label: 'Default' },
   { value: 'black', label: 'Black Satin' },
-  { value: 'green', label: 'Polished Nature' }
+  { value: 'green', label: 'Polished Nature' },
+  { value: 'slate', label: 'Slate' },
+  { value: 'canvas', label: 'Canvas' },
+  { value: 'mocha', label: 'Mocha' },
+  { value: 'breeze', label: 'Breeze' }
 ]
 
 const PRECONDITION_OPTIONS = [
