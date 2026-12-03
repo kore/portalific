@@ -11,9 +11,19 @@ export const API_AUTH_HEADER = {
   'Content-Type': 'application/json'
 }
 
+export const DEFAULT_MODE_ID = 'default'
+
+const seedModes = (settings) => {
+  const modes = Array.isArray(settings?.modes) ? settings.modes : []
+  if (modes.length === 0) {
+    return { ...settings, modes: [{ id: DEFAULT_MODE_ID, name: 'Default' }] }
+  }
+  return settings
+}
+
 export const initialState = {
   // Synchronized state
-  settings: { columns: 1 },
+  settings: seedModes({ columns: 1 }),
   modules: [[{ type: 'welcome', id: 'welcome' }]],
 
   // Local app state
@@ -24,7 +34,15 @@ export const initialState = {
   revision: null,
   synchronized: false,
   synchronizedStateHasChanges: false,
-  themeVariant: 'auto'
+  themeVariant: 'auto',
+
+  // Mode selection — kept in memory, not persisted. 'auto' means "evaluate
+  // preconditions"; otherwise the id of a mode in settings.modes.
+  activeMode: 'auto',
+  // Detected client IP, used by IP-range preconditions. Populated by
+  // detectIp() at startup; null until we have an answer (or if the backend
+  // did not supply one).
+  detectedIp: null
 }
 
 // Filter out corrupted/undefined entries from module columns
@@ -83,6 +101,9 @@ const store = (set, get) => ({
   reset: () => set(initialState),
 
   setThemeVariant: (themeVariant) => set({ themeVariant }),
+  setActiveMode: (activeMode) => set({ activeMode }),
+  setDetectedIp: (detectedIp) => set({ detectedIp }),
+
   setModules: (modules) => set({
     modules,
     errors: pruneErrors(modules, get().errors),
@@ -347,13 +368,13 @@ const useStore = create(
       name: 'portalific',
       storage: createJSONStorage(() => window.localStorage),
       // Error slots are derived from live state – they must not be restored
-      partialize: ({ errors, ...state }) => state,
-      merge: (persistedState, currentState) => ({
-        ...currentState,
-        ...persistedState,
-        // Drop error lists persisted by earlier versions
-        errors: {}
-      })
+      partialize: ({ errors, activeMode, detectedIp, ...state }) => state,
+      merge: (persistedState, currentState) => {
+        const merged = { ...currentState, ...persistedState, errors: {} }
+        // Ensure a seeded modes list on upgrade from pre-modes configs
+        merged.settings = seedModes(merged.settings)
+        return merged
+      }
     }
   )
 )

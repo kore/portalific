@@ -6,6 +6,7 @@ import NotFound from '../modules/NotFound'
 import Welcome from '../modules/Welcome'
 import useStore from '../utils/store'
 import { useShallow } from 'zustand/react/shallow'
+import { resolveActiveMode } from '../utils/modeResolver'
 
 const availableModules = {
   clock: lazy(() => import('../modules/Clock')),
@@ -20,8 +21,13 @@ const availableModules = {
 }
 
 export default function Modules ({ moduleRenderer = null }) {
-  const [settings, modules, setModules, moveModule, setError] = useStore(useShallow((store) => [store.settings, store.modules, store.setModules, store.moveModule, store.setError]))
+  const [settings, modules, setModules, moveModule, setError, activeMode, detectedIp] = useStore(useShallow((store) => [store.settings, store.modules, store.setModules, store.moveModule, store.setError, store.activeMode, store.detectedIp]))
   const gridClassName = 'grid__cols-' + (settings.columns ?? 3)
+  // Resolve the mode once per render. When editing (moduleRenderer provided),
+  // show every module regardless of mode so the user can toggle visibility.
+  const resolvedMode = moduleRenderer
+    ? null
+    : resolveActiveMode(settings.modes || [], activeMode, { ip: detectedIp, now: new Date() })
 
   return (
     <ul className={`grid ${gridClassName}`}>
@@ -34,7 +40,11 @@ export default function Modules ({ moduleRenderer = null }) {
             moveModule={moveModule}
           >
             <ul className='modules'>
-              {(modules[column] ?? []).filter((module) => module && module.type).map((module, index) => {
+              {(modules[column] ?? []).filter((module) => {
+                if (!module || !module.type) return false
+                if (!resolvedMode) return true
+                return !(module.hiddenInModes || []).includes(resolvedMode)
+              }).map((module, index) => {
                 const ModuleComponent =
                   availableModules[module.type] ?? availableModules.notfound
 

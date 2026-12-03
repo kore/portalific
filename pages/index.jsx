@@ -5,6 +5,7 @@ import Layout from '../components/Layout'
 import Modules from '../components/Modules'
 
 import useStore from '../utils/store'
+import { detectIp } from '../utils/detectIp'
 
 export default function Index () {
   const store = useStore((store) => store)
@@ -36,6 +37,12 @@ export default function Index () {
     }
   }, [hasLocalStorage])
   // End of temporary migration code
+
+  useEffect(() => {
+    detectIp().then((ip) => {
+      if (ip) store.setDetectedIp(ip)
+    })
+  }, [])
 
   useEffect(() => {
     store.load()

@@ -1,15 +1,12 @@
 import { Fragment, lazy, Suspense, useState } from 'react'
 import {
   Cog8ToothIcon,
-  TrashIcon,
-  DevicePhoneMobileIcon,
-  DeviceTabletIcon,
-  ComputerDesktopIcon
+  TrashIcon
 } from '@heroicons/react/24/outline'
-import ShowHideButton from './ShowHideButton'
 import ErrorBoundary from '../ErrorBoundary'
 import Modal from '../Modal'
 import Modules from '../Modules'
+import ModuleVisibility from './ModuleVisibility'
 import useStore from '../../utils/store'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -32,20 +29,11 @@ export default function ModulesManager () {
 
   const [settings, setSettings, modules, setModules] = useStore(useShallow((store) => [store.settings, store.setSettings, store.modules, store.setModules]))
 
-  const setDeviceVisibility = (column, index, device, hidden) => {
-    const moduleToUpdate = modules[column][index]
-    if (!Array.isArray(moduleToUpdate.hiddenOnDevices)) {
-      moduleToUpdate.hiddenOnDevices = []
-    }
-
-    if (hidden) {
-      moduleToUpdate.hiddenOnDevices.push(device)
-    } else {
-      moduleToUpdate.hiddenOnDevices = moduleToUpdate.hiddenOnDevices.filter(
-        (item) => item !== device
-      )
-    }
-
+  const toggleVisibilityKey = (moduleObj, field, value, hidden) => {
+    const current = Array.isArray(moduleObj[field]) ? moduleObj[field] : []
+    moduleObj[field] = hidden
+      ? [...current, value]
+      : current.filter((item) => item !== value)
     setModules([...modules])
   }
 
@@ -214,41 +202,17 @@ export default function ModulesManager () {
                     </button>
                   </div>
                 </div>
-                <div className='visibility-switcher'>
-                  <ShowHideButton
-                    hidden={(module.hiddenOnDevices || []).includes('mobile')}
-                    onClick={(hide) => {
-                      setDeviceVisibility(column, index, 'mobile', hide)
-                    }}
-                  >
-                    <DevicePhoneMobileIcon
-                      className='visibility-switcher__icon'
-                      aria-hidden='true'
-                    />
-                  </ShowHideButton>
-                  <ShowHideButton
-                    hidden={(module.hiddenOnDevices || []).includes('tablet')}
-                    onClick={(hide) => {
-                      setDeviceVisibility(column, index, 'tablet', hide)
-                    }}
-                  >
-                    <DeviceTabletIcon
-                      className='visibility-switcher__icon'
-                      aria-hidden='true'
-                    />
-                  </ShowHideButton>
-                  <ShowHideButton
-                    hidden={(module.hiddenOnDevices || []).includes('desktop')}
-                    onClick={(hide) => {
-                      setDeviceVisibility(column, index, 'desktop', hide)
-                    }}
-                  >
-                    <ComputerDesktopIcon
-                      className='visibility-switcher__icon'
-                      aria-hidden='true'
-                    />
-                  </ShowHideButton>
-                </div>
+                <ModuleVisibility
+                  hiddenOnDevices={module.hiddenOnDevices || []}
+                  hiddenInModes={module.hiddenInModes || []}
+                  modes={settings.modes || []}
+                  onToggleDevice={(device, hide) => {
+                    toggleVisibilityKey(module, 'hiddenOnDevices', device, hide)
+                  }}
+                  onToggleMode={(modeId, hide) => {
+                    toggleVisibilityKey(module, 'hiddenInModes', modeId, hide)
+                  }}
+                />
               </ErrorBoundary>
             )
           }}

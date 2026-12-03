@@ -2,15 +2,18 @@ import { useState } from 'react'
 import {
   Cog8ToothIcon,
   ArrowPathIcon,
-  ViewColumnsIcon
+  ViewColumnsIcon,
+  AdjustmentsHorizontalIcon
 } from '@heroicons/react/24/outline'
 import SettingsDisplay from './Settings/Display'
+import SettingsModes from './Settings/Modes'
 import SettingsModules from './Settings/Modules'
 import SettingsSynchronization from './Settings/Synchronization'
 
 const groups = [
   { name: 'Display', href: '#', icon: Cog8ToothIcon },
   { name: 'Synchronization', href: '#', icon: ArrowPathIcon },
+  { name: 'Modes', href: '#', icon: AdjustmentsHorizontalIcon },
   { name: 'Modules', href: '#', icon: ViewColumnsIcon }
 ]
 
@@ -51,6 +54,9 @@ export default function Settings () {
         )}
         {group === 'Synchronization' && (
           <SettingsSynchronization />
+        )}
+        {group === 'Modes' && (
+          <SettingsModes />
         )}
         {group === 'Modules' && (
           <SettingsModules />

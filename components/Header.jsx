@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Cog8ToothIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline'
 import Logo from './Logo'
 import Modal from './Modal'
+import ModeSwitcher from './ModeSwitcher'
 import Settings from './Settings'
 import useStore from '../utils/store'
 import { useShallow } from 'zustand/react/shallow'
+import { resolveActiveMode } from '../utils/modeResolver'
 
 const formatTime = (timestamp) =>
   new Date(timestamp).toLocaleTimeString([], {
@@ -13,7 +15,10 @@ const formatTime = (timestamp) =>
   })
 
 export default function Header ({ name }) {
-  const [settings, errors, clearErrors] = useStore(useShallow((store) => [store.settings, store.errors, store.clearErrors]))
+  const [settings, errors, clearErrors, activeMode, detectedIp] = useStore(useShallow((store) => [store.settings, store.errors, store.clearErrors, store.activeMode, store.detectedIp]))
+  const resolvedModeId = resolveActiveMode(settings.modes || [], activeMode, { ip: detectedIp, now: new Date() })
+  const resolvedMode = (settings.modes || []).find((mode) => mode.id === resolvedModeId)
+  const effectiveTheme = resolvedMode?.theme || settings.theme
   const [showSettings, setShowSettings] = useState(false)
   const [showErrors, setShowErrors] = useState(false)
 
@@ -28,6 +33,7 @@ export default function Header ({ name }) {
         {settings.name && settings.name + "'s "}
         {name}
       </a>
+      <ModeSwitcher />
       {errorList.length > 0 && (
         <button
           type='button'
@@ -41,7 +47,7 @@ export default function Header ({ name }) {
           />
         </button>
       )}
-      <Modal theme={settings.theme} open={showErrors} setOpen={setShowErrors}>
+      <Modal theme={effectiveTheme} open={showErrors} setOpen={setShowErrors}>
         <ul className='error-list'>
           {errorList.map((error, index) => (
             <li key={error.key} className='error-list__item'>
@@ -93,7 +99,7 @@ export default function Header ({ name }) {
         <span className='sr-only'>View settings</span>
         <Cog8ToothIcon className='header__icon' aria-hidden='true' />
       </button>
-      <Modal theme={settings.theme} open={showSettings} setOpen={setShowSettings}>
+      <Modal theme={effectiveTheme} open={showSettings} setOpen={setShowSettings}>
         <Settings />
       </Modal>
     </header>

@@ -262,6 +262,7 @@ a {
   background-color: var(--color-white-20);
   backdrop-filter: blur(5px);
   border-radius: var(--radius-md);
+  position: relative;
 
   &__logo {
     position: relative;
@@ -1178,6 +1179,7 @@ a {
   display: flex;
   flex-grow: 1;
   justify-content: center;
+  gap: var(--spacing-sm);
   margin: var(--spacing-xs) 0;
   padding: var(--spacing-xs) 0;
   background-color: var(--color-gray-300);
@@ -2196,4 +2198,180 @@ a {
 .theme-transition {
   transition: background-color 0.3s ease, color 0.3s ease,
     border-color 0.3s ease;
+}
+
+// Mode switcher — top-bar chip row to override the auto-resolved mode.
+// Centered absolutely in the header so title/actions don't push it off.
+.mode-switcher {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-lg);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  &__button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-gray-700);
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-gray-100);
+    }
+
+    &--active {
+      background-color: var(--color-primary-700);
+      color: var(--color-bg);
+    }
+
+    &--auto-resolved:not(.mode-switcher__button--active) {
+      outline: 1px dashed var(--color-primary-500);
+    }
+  }
+}
+
+// Inline-unfold module visibility editor
+.module-visibility {
+  margin: var(--spacing-xs) 0;
+
+  &__summary {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--color-gray-300);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    color: var(--color-gray-700);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-gray-100);
+    }
+  }
+
+  &__summary-text {
+    text-align: left;
+  }
+
+  &__chevron {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__detail {
+    margin-top: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    color: var(--color-gray-700);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__mode-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+
+    &--visible {
+      background-color: var(--color-bg);
+      color: var(--color-gray-800);
+
+      &:hover {
+        background-color: var(--color-red-500);
+        color: var(--color-bg);
+      }
+    }
+
+    &--hidden {
+      background-color: var(--color-red-500);
+      color: var(--color-gray-100);
+      text-decoration: line-through;
+
+      &:hover {
+        background-color: var(--color-bg);
+        color: var(--color-gray-800);
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__mode-chip-icon {
+    height: 1rem;
+    width: 1rem;
+    flex-shrink: 0;
+  }
+}
+
+// Modes settings tab
+.modes-editor {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-md) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  &__item {
+    padding: var(--spacing-sm);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-gray-900);
+    margin: 0;
+  }
+
+  &__delete {
+    padding: var(--spacing-xs);
+    width: 1.75rem;
+    height: 1.75rem;
+    aspect-ratio: 1/1;
+  }
+
+  &__precondition {
+    margin-top: var(--spacing-sm);
+  }
+
+  &__days {
+    display: flex;
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xs);
+  }
 }
