@@ -65,6 +65,14 @@
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  // Type scale
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
 
   // Breakpoints
   --breakpoint-sm: 640px;
@@ -303,9 +311,13 @@ a {
   &__button {
     margin-left: var(--spacing-xs);
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
     padding: var(--spacing-xs);
-    border-radius: 9999px;
-    aspect-ratio: 1/1;
+    border-radius: var(--radius-full);
 
     &--settings {
       color: var(--color-primary-300);
@@ -493,7 +505,7 @@ a {
     height: 2rem;
     align-items: center;
     justify-content: center;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-red-500);
     box-shadow: 0 0 0 4px var(--color-bg);
   }
@@ -674,36 +686,25 @@ a {
 
   .module {
     width: calc(100% - 2 * var(--spacing-md));
-    background-color: var(--color-white-50);
-    backdrop-filter: blur(10px);
+    background-color: var(--color-white-80);
     border: 1px solid var(--color-gray-900-10);
-    border-bottom: 0;
     padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    border-radius: var(--radius-md);
     transition: all 0.2s ease;
 
     &:last-child {
-      border-bottom: 1px solid var(--color-gray-900-10);
+      margin-bottom: 0;
     }
 
     &:hover {
-      border-bottom: 1px solid var(--color-gray-900-10);
-      background-color: var(--color-white-20);
-    }
-
-    &:hover + .module {
-      border-top: 0;
+      background-color: var(--color-bg);
     }
 
     @media (min-width: 768px) {
-      &:first-child,
       &:first-child .feed__header {
         border-top-left-radius: var(--radius-md);
         border-top-right-radius: var(--radius-md);
-      }
-
-      &:last-child {
-        border-bottom-left-radius: var(--radius-md);
-        border-bottom-right-radius: var(--radius-md);
       }
     }
 
@@ -1039,7 +1040,7 @@ a {
     width: 2.75rem;
     flex-shrink: 0;
     border: 2px solid transparent;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     cursor: pointer;
     background-color: var(--color-gray-300);
     transition: background-color 0.2s ease-in-out;
@@ -1059,7 +1060,7 @@ a {
     display: inline-block;
     width: 1.1rem;
     height: 1.1rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-white-80);
     box-shadow: 0 1px 2px 0 var(--color-black-10);
     transform: translateX(-0.2rem);
@@ -1199,7 +1200,7 @@ a {
     margin: 0 auto;
     aspect-ratio: 1;
     max-width: 20rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-white-80);
     text-align: center;
     box-shadow: 0 20px 25px -5px var(--color-black-10),
@@ -1219,14 +1220,14 @@ a {
 
   &__marker {
     position: absolute;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-gray-700);
   }
 
   &__center {
     position: absolute;
     z-index: 20;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     border: 2px solid var(--color-white-80);
     background-color: var(--color-gray-700);
   }
@@ -1471,7 +1472,7 @@ a {
     position: absolute;
     height: 2rem;
     width: 2rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     border: 2px solid var(--color-gray-500);
     background-color: var(--color-white-50);
     transition: all 0.2s ease;
@@ -1743,7 +1744,7 @@ a {
   &__mark-read-button {
     margin-left: var(--spacing-xs);
     flex-shrink: 0;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-white-20);
     padding: var(--spacing-xs);
     color: var(--color-primary-700);
@@ -1954,7 +1955,7 @@ a {
     flex-shrink: 0;
     width: 0.75rem;
     height: 0.75rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-red-500);
     box-shadow: 0 0 6px var(--color-red-500);
     animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -2037,7 +2038,7 @@ a {
 
   &__phase {
     padding: 0.125rem 0.5rem;
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -2137,7 +2138,7 @@ a {
     width: 100%;
     height: 3px;
     margin-top: var(--spacing-xs);
-    border-radius: 9999px;
+    border-radius: var(--radius-full);
     background-color: var(--color-gray-300);
     overflow: hidden;
   }
@@ -2200,11 +2201,13 @@ a {
     border-color 0.3s ease;
 }
 
-// Mode switcher — top-bar chip row to override the auto-resolved mode.
-// Centered absolutely in the header so title/actions don't push it off.
+// Mode switcher — mirrors the theme-switcher language (pill container,
+// pill buttons, strong fill for the active one). The auto-resolved pick
+// uses a soft tint so you can see what Auto would select, without a
+// dashed border.
 .mode-switcher {
   display: flex;
-  gap: var(--spacing-xs);
+  justify-content: center;
   padding: var(--spacing-xs);
   background-color: var(--color-bg);
   border-radius: var(--radius-lg);
@@ -2213,24 +2216,35 @@ a {
   transform: translateX(-50%);
 
   &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background-color: transparent;
     color: var(--color-gray-700);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     transition: all 0.2s ease;
+
+    &:not(:first-child) {
+      margin-left: var(--spacing-sm);
+    }
 
     &:hover {
       background-color: var(--color-gray-100);
     }
 
+    // Subtle fill for the mode Auto would resolve to, when the user has
+    // not overridden the selection.
+    &--auto-resolved:not(.mode-switcher__button--active) {
+      background-color: var(--color-primary-100);
+      color: var(--color-primary-700);
+    }
+
+    // Strong fill for the explicit selection (manual mode or 'Auto')
     &--active {
       background-color: var(--color-primary-700);
       color: var(--color-bg);
-    }
-
-    &--auto-resolved:not(.mode-switcher__button--active) {
-      outline: 1px dashed var(--color-primary-500);
     }
   }
 }

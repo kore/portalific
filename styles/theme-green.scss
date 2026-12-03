@@ -1,80 +1,73 @@
-// Default theme
+// Green theme — Scandi / warm-paper
+// Off-white paper background with deep forest-green accents only on
+// headings and interactive affordances; generous whitespace; no dramatic
+// gradients. Reads as a calm journal, not a nature dashboard.
 
 .theme--green {
-  // Base colors
-  --color-text: #080404;
-  --color-bg: #f8f4f4;
-  --color-error: #ff6b6b;
+  // Base colors — warm off-white paper
+  --color-text: #1a1f1b;
+  --color-bg: #faf7f1;
+  --color-error: #c44536;
 
-  // Primary colors - consolidated to 5 variants
-  --color-primary-100: #f4f9f8;
-  --color-primary-300: #387561;
-  --color-primary-500: #1d5745;
-  --color-primary-700: #0a3728;
-  --color-primary-900: #06271b;
+  // Primary: a deep forest green with restrained tints
+  --color-primary-100: #e5ebe7;
+  --color-primary-300: #7a9484;
+  --color-primary-500: #2d5d45;
+  --color-primary-700: #1a3d2c;
+  --color-primary-900: #0f281d;
 
-  --color-secondary-500: #e0bb52;
+  // Muted gold accent, used sparingly on display elements (clock, highlights)
+  --color-secondary-500: #b89141;
 
-  // Gray colors - consolidated to 5 variants
-  --color-gray-100: #f3f3f3;
-  --color-gray-300: #d1d1d1;
-  --color-gray-500: #6b6b6b;
-  --color-gray-700: #373737;
-  --color-gray-900: #202020;
+  // Warm grays, slightly green-tinged so they sit on the paper bg
+  --color-gray-100: #f1ede5;
+  --color-gray-300: #ddd6c7;
+  --color-gray-500: #8a8373;
+  --color-gray-700: #4b4a44;
+  --color-gray-900: #1f1e1a;
 
-  // Red colors - consolidated to 3 variants for error states
-  --color-red-100: #fee2e2;
-  --color-red-500: #ef4444;
-  --color-red-900: #7f1d1d;
+  --color-red-100: #f8e4e0;
+  --color-red-500: #c44536;
+  --color-red-900: #6a1e13;
 
-  // Basic colors
   --color-transparent: transparent;
 
-  // Alpha colors - consolidated
-  --color-green-75: rgba(0, 0, 0, 0.75);
-  --color-green-50: rgba(0, 0, 0, 0.5);
-  --color-green-25: rgba(0, 0, 0, 0.25);
-  --color-green-10: rgba(0, 0, 0, 0.1);
+  // Alpha tokens
+  --color-black-75: rgba(0, 0, 0, 0.75);
+  --color-black-50: rgba(0, 0, 0, 0.5);
+  --color-black-25: rgba(0, 0, 0, 0.25);
+  --color-black-10: rgba(0, 0, 0, 0.08);
 
-  --color-white-80: rgba(248, 244, 244, 0.8);
-  --color-white-50: rgba(248, 244, 244, 0.5);
-  --color-white-20: rgba(248, 244, 244, 0.2);
+  --color-white-80: rgba(250, 247, 241, 0.92);
+  --color-white-50: rgba(250, 247, 241, 0.6);
+  --color-white-20: rgba(250, 247, 241, 0.25);
 
-  // Mixed alpha colors - essential combinations only
-  --color-gray-900-50: rgba(17, 24, 39, 0.5); // Used for overlays
-  --color-gray-900-10: rgba(17, 24, 39, 0.2); // Used for borders
+  --color-gray-900-50: rgba(26, 31, 27, 0.5);
+  --color-gray-900-10: rgba(26, 31, 27, 0.08);
 
-  --color-primary-500-40: rgba(
-    19,
-    77,
-    58,
-    0.2
-  ); // Essential for module highlights
-  --color-primary-500-30: rgba(
-    19,
-    77,
-    58,
-    0.3
-  ); // Essential for button highlights
+  --color-primary-500-40: rgba(45, 93, 69, 0.18);
+  --color-primary-500-30: rgba(45, 93, 69, 0.28);
 
-  // Fonts
+  // Typography: optional serif for display titles, system sans for body.
+  // "ui-serif" resolves to the platform serif (Charter on macOS, DejaVu
+  // Serif on Linux, etc.) and degrades gracefully.
   --font-primary: ui-sans-serif, system-ui, sans-serif;
-  --font-secondary: ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: ui-serif, Georgia, 'Times New Roman', serif;
 
-  // Spacing
+  // Generous spacing for the paper feel
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
   --spacing-lg: 2rem;
   --spacing-xl: 4rem;
 
-  // Border radius
-  --radius-xs: 0.2rem;
-  --radius-sm: 0.3rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 1rem;
+  // Restrained corners — paper doesn't want pills
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
 
-  // Breakpoints
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
@@ -83,21 +76,25 @@
 
 .theme--green {
   color: var(--color-text);
-
-  .layout__container {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-  }
+  font-family: var(--font-primary);
 
   .theme-switcher {
     display: none;
   }
 
+  // Headings in the forest accent + optional serif
+  .header__title,
+  .typography__heading--1,
+  .typography__heading--2 {
+    color: var(--color-primary-700);
+    font-family: var(--font-secondary);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
   .header {
-    &__title {
-      color: var(--color-primary-500);
-    }
+    background-color: var(--color-white-80);
+    border: 1px solid var(--color-gray-300);
   }
 
   .grid {
@@ -105,85 +102,53 @@
   }
 
   .layout {
+    background-color: var(--color-bg);
+
     &__gradient {
-      position: fixed;
-      z-index: -1;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100vh;
-      filter: none;
-      transform: none;
-      opacity: 1;
+      display: none;
+    }
 
-      &--large {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        min-height: 100vh;
-        width: 100%;
-
-        background: var(--color-bg);
-      }
-
-      &--small {
-        display: none;
-      }
+    &__container {
+      min-height: 100vh;
+      position: relative;
     }
   }
 
-  .modules {
-    box-shadow: 1px 1px 4px 1px var(--color-black-10),
-      5px 5px 50px 0px var(--color-primary-500-40),
-      5px 5px 100px 0px var(--color-primary-500-40);
+  // Cards: paper with a hairline border and no heavy shadow
+  .modules .module {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-gray-300);
+    box-shadow: none;
+    backdrop-filter: none;
 
-    .module {
-      background-color: var(--color-white-50);
-      backdrop-filter: blur(10px);
-      border: none;
-    }
-
-    .module--clock {
-      background: radial-gradient(
-          at 10% 10%,
-          var(--color-primary-700) 0,
-          var(--color-primary-300) 70%
-        ),
-        radial-gradient(
-          at 30% 90%,
-          var(--color-primary-700) 0,
-          var(--color-primary-300) 50%
-        );
-      color: var(--color-bg);
-    }
-
-    .feed__header {
-      background-color: var(--color-white-20);
-      box-shadow: 0px 1px 3px 0px var(--color-black-10);
-      padding: var(--spacing-xs) var(--spacing-md);
+    &:hover {
+      background-color: var(--color-gray-100);
     }
   }
 
-  // Add some more accents
-  .clock__time {
-    color: var(--color-secondary-500);
+  // Clock: paper card like the rest; the gold time + serif carry the
+  // identity, no dark card needed (which also kept the module editor
+  // readable).
+  .modules .module--clock {
+    .clock__time {
+      color: var(--color-primary-700);
+      font-family: var(--font-secondary);
+    }
   }
 
-  .countdown {
-    &__digit {
-      border-radius: var(--radius-xs);
-    }
+  .feed__header {
+    background-color: var(--color-gray-100);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-bottom: 1px solid var(--color-gray-300);
+  }
 
-    &__digit-top {
-      border-top-left-radius: var(--radius-xs);
-      border-top-right-radius: var(--radius-xs);
-    }
+  // Buttons: forest accent, flatter
+  .button--primary {
+    background-color: var(--color-primary-500);
+    color: var(--color-bg);
 
-    &__digit-bottom {
-      border-bottom-left-radius: var(--radius-xs);
-      border-bottom-right-radius: var(--radius-xs);
+    &:hover {
+      background-color: var(--color-primary-700);
     }
   }
 }
