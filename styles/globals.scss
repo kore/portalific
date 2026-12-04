@@ -161,6 +161,11 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
+  // Stretch to the flex-column parent instead of hugging content. Without this
+  // the single implicit mobile column is content-sized, which feeds back into
+  // the module's `width: calc(100% - …)` and animates with `transition: all`.
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--spacing-md);
 
   li {
