@@ -12,6 +12,7 @@ const availableModules = {
   clock: lazy(() => import('../modules/Clock')),
   countdown: lazy(() => import('../modules/Countdown')),
   feed: lazy(() => import('../modules/Feed')),
+  discover: lazy(() => import('../modules/Discover')),
   calendar: lazy(() => import('../modules/Calendar')),
   todo: lazy(() => import('../modules/TodoList')),
   morningRoutine: lazy(() => import('../modules/MorningRoutine')),

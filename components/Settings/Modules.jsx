@@ -14,6 +14,7 @@ const availableModules = {
   clock: lazy(() => import('../../modules/Clock/Configuration')),
   countdown: lazy(() => import('../../modules/Countdown/Configuration')),
   feed: lazy(() => import('../../modules/Feed/Configuration')),
+  discover: lazy(() => import('../../modules/Discover/Configuration')),
   calendar: lazy(() => import('../../modules/Calendar/Configuration')),
   webStats: lazy(() => import('../../modules/WebStats/Configuration'))
 }
@@ -87,6 +88,7 @@ export default function ModulesManager () {
               <option value='clock'>Clock</option>
               <option value='countdown'>Countdown</option>
               <option value='feed'>Feed Reader</option>
+              <option value='discover'>Discover Feed</option>
               <option value='todo'>Todo list</option>
               <option value='morningRoutine'>Morning Routine</option>
               <option value='webStats'>Access Statistics</option>
