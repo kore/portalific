@@ -412,15 +412,27 @@ a {
   }
 
   &__close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
+    position: sticky;
+    float: right;
+    top: 0;
+    margin-right: calc(-1 * var(--spacing-md));
+    margin-top: calc(-1 * var(--spacing-md));
+    z-index: 2;
     color: var(--color-gray-500);
     padding: var(--spacing-xs);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-full);
+    cursor: pointer;
 
     &:hover {
       color: var(--color-gray-900);
     }
+  }
+
+  &__close-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: block;
   }
 }
 
