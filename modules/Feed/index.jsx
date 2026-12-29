@@ -163,7 +163,10 @@ export default function Feed ({
                     title='Mark all entries read'
                   />
                 </button>
-                <Menu.Button className='feed__dropdown-button'>
+                <Menu.Button
+                  className='feed__dropdown-button'
+                  aria-label='Mark entries read by feed'
+                >
                   <ChevronDownIcon
                     className='feed__button-icon'
                     aria-hidden='true'
@@ -171,7 +174,11 @@ export default function Feed ({
                 </Menu.Button>
               </div>
 
-              <Menu.Items className='feed__dropdown-menu'>
+              <Menu.Items
+                className='feed__dropdown-menu'
+                anchor='bottom end'
+                modal={false}
+              >
                 <div className='feed__dropdown-content'>
                   {configuration.feeds.map((feed) => {
                     return (

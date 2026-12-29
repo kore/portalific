@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { Portal } from '@headlessui/react'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Layout from '../components/Layout'
@@ -9,6 +10,7 @@ import { detectIp } from '../utils/detectIp'
 
 export default function Index () {
   const store = useStore((store) => store)
+  const mainRef = useRef(null)
 
   // This code (The useEffect callback) can be removed by 2025-07-01
   //
@@ -55,8 +57,11 @@ export default function Index () {
   return (
     <Layout>
       <Header name='Portalific' />
-      <main>
-        <Modules />
+      <main ref={mainRef}>
+        {/* Keep floating menus outside the module grid but inside the active theme. */}
+        <Portal.Group target={mainRef}>
+          <Modules />
+        </Portal.Group>
       </main>
       <Footer />
     </Layout>
