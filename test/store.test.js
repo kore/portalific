@@ -3,6 +3,7 @@
 import { vi } from 'vitest'
 import { useTestStore as useStore, API_URL, API_AUTH_HEADER } from '../utils/store'
 import { encryptData, decryptData } from '../utils/encryption'
+import { forecastUrl } from '../modules/Weather/forecast'
 import axios from 'axios'
 
 vi.mock('axios')
@@ -95,6 +96,18 @@ describe('Zustand Store', () => {
       useStore.getState().setModules([[{ type: 'feed', id: 'feed1' }]])
 
       expect(Object.keys(useStore.getState().errors)).toEqual(['module:feed1'])
+    })
+
+    test('keeps a weather error only while its location is configured', () => {
+      const weather = { type: 'weather', id: 'local', latitude: 0, longitude: 5 }
+      const key = `weather:${forecastUrl(0, 5)}`
+      useStore.getState().setModules([[weather]])
+      useStore.getState().setError(key, 'Network Error', 'Weather')
+      useStore.getState().setModules([[{ ...weather, latitude: '0.0' }]])
+      expect(useStore.getState().errors[key]).toBeDefined()
+
+      useStore.getState().setModules([[{ ...weather, latitude: 1 }]])
+      expect(useStore.getState().errors[key]).toBeUndefined()
     })
 
     test('should prune slots of removed feeds and calendars', () => {
