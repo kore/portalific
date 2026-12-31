@@ -78,6 +78,30 @@ const ThemeSwitcher = () => {
   )
 }
 
+// Injected at build time by vite.config.js; guarded for environments without it.
+// eslint-disable-next-line no-undef
+const COMMIT = typeof __COMMIT__ !== 'undefined' ? __COMMIT__ : { sha: '', dirty: false }
+
+const CommitLink = () => {
+  if (!/^[0-9a-f]{7,40}$/i.test(COMMIT.sha)) return null
+
+  const short = COMMIT.sha.slice(0, 7) + (COMMIT.dirty ? '-dirty' : '')
+  return (
+    <>
+      {' · '}
+      <a
+        className='footer__link footer__commit'
+        target='_blank'
+        href={`https://github.com/kore/portalific/commit/${COMMIT.sha}`}
+        rel='noreferrer'
+        title={COMMIT.dirty ? 'Built from uncommitted changes on top of this commit' : 'Deployed commit'}
+      >
+        {short}
+      </a>
+    </>
+  )
+}
+
 export default function Footer () {
   return (
     <footer className='footer'>
@@ -99,6 +123,7 @@ export default function Footer () {
         >
           Kore Nordmann
         </a>
+        <CommitLink />
       </p>
       <ThemeSwitcher />
     </footer>

@@ -587,6 +587,11 @@ a {
   &__link {
     text-decoration: underline;
   }
+
+  &__commit {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+  }
 }
 
 // Theme Switcher
