@@ -76,6 +76,33 @@ you an idea of where this software is heading.
 
 - [ ] Simple weather module
 
+### Feed suggestions in Discover
+
+Discover could suggest sources instead of making you find every feed
+yourself. Open feed indexes already publish what we need, and Discover can
+already import OPML (`modules/Discover/opml.js`):
+
+- **[Feedrule Indexer](https://feedrule.github.io/indexer/)** – the best fit.
+  A topic list (`topics.txt`) and up to 500 feeds per topic as OPML
+  (`raw.githubusercontent.com/feedrule/indexer/output/topic/<slug>/feeds.opml`).
+  It sends `Access-Control-Allow-Origin: *`, so no proxy is needed. The API is
+  marked experimental, so cache the files and fail quietly. Its own list is
+  CC-BY-4.0, so show a credit line. A first version is a "Browse topics" picker
+  in the Discover settings that adds chosen feeds as sources.
+- **[Kagi Small Web](https://kagi.com/smallweb/)** – an Atom feed of recent
+  small-web posts (`kagi.com/api/v1/smallweb/feed/`) could be one built-in
+  source. The full OPML is 7.5 MB and has no CORS headers, so it's too big for
+  the browser; the plain list `smallweb.txt` in
+  [kagisearch/smallweb](https://github.com/kagisearch/smallweb) (MIT) works
+  for random picks.
+- **[Feedle](https://feedle.world/)** – says every search is an RSS feed,
+  which could power keyword-based suggestions, but the URL format isn't
+  documented.
+
+More indexes are listed under "Search & discovery" on
+[The RSS Universe](https://toolbox.rss.here.now/); most of them have no
+machine-readable access.
+
 ### Improved offline support
 
 Next to the current settings and module configurations a module data storage
