@@ -140,13 +140,13 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
     const deduped = [...new Map(allItems.map((i) => [i.id, i])).values()]
     setItems(deduped)
     setUpdated(new Date())
-  }, [sources]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sources])
 
   useEffect(() => {
     refresh()
     const interval = setInterval(refresh, 15 * 60 * 1000)
     return () => clearInterval(interval)
-  }, [JSON.stringify(sources.map((s) => s.feed))]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(sources.map((s) => s.feed))])
 
   // Rank + select top VISIBLE items (plus exploration slots once trained).
   const dismissedSet = new Set(dismissed)
@@ -205,7 +205,7 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
         setOgImages((prev) => ({ ...prev, [it.link]: src }))
       })
     }
-  }, [open, visible.map((v) => v.id).join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, visible.map((v) => v.id).join(',')])
 
   // `dismiss` controls whether the card is removed from the pool afterwards.
   // Likes stay on screen so the user can read what they just liked; dislikes
@@ -258,8 +258,8 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
           {!updated && hasSources
             ? <ArrowPathIcon className='discover__loading-icon' aria-hidden='true' />
             : hasSources
-                ? `${unread} ready`
-                : 'no sources'}
+              ? `${unread} ready`
+              : 'no sources'}
         </span>
       </button>
 
@@ -292,81 +292,81 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
         )}
 
         <ul className='discover__list'>
-        {visible.map((item) => {
-          const img = item.image || ogImages[item.link] || null
-          const age = formatAge(ageHours(item.date))
-          return (
-            <li key={item.id} className='discover__card' style={{ borderColor: item.sourceColor }}>
-              {img && (
-                <a
-                  href={item.link} target='_blank' rel='noreferrer'
-                  className='discover__image-link'
-                  onMouseUp={() => { onOpenLink(item); return true }}
-                >
-                  <img
-                    className='discover__image'
-                    src={img}
-                    alt=''
-                    loading='lazy'
-                    onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }}
-                  />
-                </a>
-              )}
-              <div className='discover__title-row'>
-                <a
-                  href={item.link} target='_blank' rel='noreferrer'
-                  className='discover__card-title'
-                  onMouseUp={() => { onOpenLink(item); return true }}
-                >
-                  {item.title}
-                </a>
-                <Menu as='div' className='discover__menu'>
-                  <Menu.Button className='discover__menu-button' title='Actions'>
-                    <EllipsisVerticalIcon className='discover__menu-icon' aria-hidden='true' />
-                    <span className='sr-only'>Actions</span>
-                  </Menu.Button>
-                  <Menu.Items className='discover__menu-items'>
-                    <Menu.Item>
-                      <button
-                        type='button'
-                        className='discover__menu-item'
-                        onClick={() => feedback(item, 'like', { dismiss: false })}
-                      >
-                        <HandThumbUpIcon className='discover__menu-item-icon' aria-hidden='true' />
-                        Like — more like this
-                      </button>
-                    </Menu.Item>
-                    <Menu.Item>
-                      <button
-                        type='button'
-                        className='discover__menu-item'
-                        onClick={() => feedback(item, 'dislike', { dismiss: true })}
-                      >
-                        <HandThumbDownIcon className='discover__menu-item-icon' aria-hidden='true' />
-                        Dislike — less like this
-                      </button>
-                    </Menu.Item>
-                    <Menu.Item>
-                      <button
-                        type='button'
-                        className='discover__menu-item'
-                        onClick={() => drop(item)}
-                      >
-                        <XMarkIcon className='discover__menu-item-icon' aria-hidden='true' />
-                        Drop — just hide
-                      </button>
-                    </Menu.Item>
-                  </Menu.Items>
-                </Menu>
-              </div>
-              <div className='discover__meta'>
-                <span className='discover__source'>{item.source || hostOf(item.link)}</span>
-                <span className='discover__dot' aria-hidden='true'>·</span>
-                <span className='discover__age'>{age}</span>
-              </div>
-            </li>
-          )
-        })}
+          {visible.map((item) => {
+            const img = item.image || ogImages[item.link] || null
+            const age = formatAge(ageHours(item.date))
+            return (
+              <li key={item.id} className='discover__card' style={{ borderColor: item.sourceColor }}>
+                {img && (
+                  <a
+                    href={item.link} target='_blank' rel='noreferrer'
+                    className='discover__image-link'
+                    onMouseUp={() => { onOpenLink(item); return true }}
+                  >
+                    <img
+                      className='discover__image'
+                      src={img}
+                      alt=''
+                      loading='lazy'
+                      onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }}
+                    />
+                  </a>
+                )}
+                <div className='discover__title-row'>
+                  <a
+                    href={item.link} target='_blank' rel='noreferrer'
+                    className='discover__card-title'
+                    onMouseUp={() => { onOpenLink(item); return true }}
+                  >
+                    {item.title}
+                  </a>
+                  <Menu as='div' className='discover__menu'>
+                    <Menu.Button className='discover__menu-button' title='Actions'>
+                      <EllipsisVerticalIcon className='discover__menu-icon' aria-hidden='true' />
+                      <span className='sr-only'>Actions</span>
+                    </Menu.Button>
+                    <Menu.Items className='discover__menu-items'>
+                      <Menu.Item>
+                        <button
+                          type='button'
+                          className='discover__menu-item'
+                          onClick={() => feedback(item, 'like', { dismiss: false })}
+                        >
+                          <HandThumbUpIcon className='discover__menu-item-icon' aria-hidden='true' />
+                          Like — more like this
+                        </button>
+                      </Menu.Item>
+                      <Menu.Item>
+                        <button
+                          type='button'
+                          className='discover__menu-item'
+                          onClick={() => feedback(item, 'dislike', { dismiss: true })}
+                        >
+                          <HandThumbDownIcon className='discover__menu-item-icon' aria-hidden='true' />
+                          Dislike — less like this
+                        </button>
+                      </Menu.Item>
+                      <Menu.Item>
+                        <button
+                          type='button'
+                          className='discover__menu-item'
+                          onClick={() => drop(item)}
+                        >
+                          <XMarkIcon className='discover__menu-item-icon' aria-hidden='true' />
+                          Drop — just hide
+                        </button>
+                      </Menu.Item>
+                    </Menu.Items>
+                  </Menu>
+                </div>
+                <div className='discover__meta'>
+                  <span className='discover__source'>{item.source || hostOf(item.link)}</span>
+                  <span className='discover__dot' aria-hidden='true'>·</span>
+                  <span className='discover__age'>{age}</span>
+                </div>
+              </li>
+            )
+          })}
         </ul>
       </Modal>
     </>

@@ -49,42 +49,42 @@ export default function Modules ({ moduleRenderer = null }) {
                   return !(module.hiddenInModes || []).includes(resolvedMode)
                 })
                 .map(({ module, index }) => {
-                const ModuleComponent =
+                  const ModuleComponent =
                   availableModules[module.type] ?? availableModules.notfound
 
-                return (
-                  <Module
-                    key={module.id}
-                    type={module.type}
-                    id={module.id}
-                    column={column}
-                    index={index}
-                    moveModule={moveModule}
-                    hiddenOnDevices={module.hiddenOnDevices || []}
-                  >
-                    <ErrorBoundary
-                      setError={setError}
-                      errorKey={`module:${module.id}`}
+                  return (
+                    <Module
+                      key={module.id}
+                      type={module.type}
+                      id={module.id}
+                      column={column}
+                      index={index}
+                      moveModule={moveModule}
+                      hiddenOnDevices={module.hiddenOnDevices || []}
                     >
-                      <Suspense fallback={null}>
-                        {moduleRenderer
-                          ? (
-                              moduleRenderer(module, index)
-                            )
-                          : (
-                            <ModuleComponent
-                              configuration={module}
-                              updateModuleConfiguration={(configuration) => {
-                                modules[column][index] = configuration
-                                setModules([...modules])
-                              }}
-                            />
-                            )}
-                      </Suspense>
-                    </ErrorBoundary>
-                  </Module>
-                )
-              })}
+                      <ErrorBoundary
+                        setError={setError}
+                        errorKey={`module:${module.id}`}
+                      >
+                        <Suspense fallback={null}>
+                          {moduleRenderer
+                            ? (
+                                moduleRenderer(module, index)
+                              )
+                            : (
+                              <ModuleComponent
+                                configuration={module}
+                                updateModuleConfiguration={(configuration) => {
+                                  modules[column][index] = configuration
+                                  setModules([...modules])
+                                }}
+                              />
+                              )}
+                        </Suspense>
+                      </ErrorBoundary>
+                    </Module>
+                  )
+                })}
             </ul>
           </Column>
         )

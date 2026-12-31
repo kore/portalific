@@ -78,7 +78,7 @@ export default function DiscoverConfiguration ({ configuration, setConfiguration
   const importOpml = (ev) => {
     const file = ev.target.files?.[0]
     if (!file) return
-    const reader = new FileReader()
+    const reader = new window.FileReader()
     reader.onload = () => {
       const parsed = parseOpml(String(reader.result))
       // De-dupe by feed URL against existing sources.
