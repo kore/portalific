@@ -1,47 +1,71 @@
 ## About
 
-Portalific is an OpenSource browser based portal, displaying your feeds, your
-calendars, and other information of personal relevance. It works (almost)
-entirely browser-based, so your data is safe and secure. For cross-device
-synchronization you can optionally use a backend to synchronize the data
-continuously between devices.
+Portalific is an open-source personal start page: your feeds, calendars,
+todos and other things that matter to you, arranged in columns. It runs
+in your browser and, by default, keeps your data there. If you want the same
+portal on several devices, you can turn on sync, which stores your
+configuration on a server, end-to-end encrypted when you set a password.
 
 ![Screenshot of Default Light Theme](images/screenshot-default-light.png)
 
-For more information visit https://portalific.com
+Try it at https://portalific.com
+
+### Modules
+
+- **Feed Reader** – the latest posts from a set of RSS and Atom feeds.
+- **Discover Feed** – one ranked feed across many sources. It learns from
+  your likes and dislikes, lets you prioritise or hide posts by keyword, and
+  imports and exports OPML.
+- **Calendar** – appointments for the next seven days from your iCal
+  calendars.
+- **Todo list** – a simple todo list that syncs with the rest of your portal.
+- **Clock** – time and date, optionally with an analogue clock.
+- **Countdown** – days left until the dates that matter to you.
+- **Morning Routine** – a guided daily stretching routine with timers.
+- **Access Statistics** – visitor numbers for your own websites from a stats
+  endpoint.
+
+Modules are plain React components; see [modules/README.md](modules/README.md)
+if you want to write your own.
+
+### Modes
+
+Modes show different modules in different situations, for example *Work* and
+*Relax*. You can switch modes by hand, or let Portalific pick one by time of
+day and weekday or by the network (IP range) you are on. Each module can also
+be hidden on individual devices.
 
 ### Themes
 
-There're different themes available, where you can also customize the
-background using colors or images. Custom theme could be developed using BEM
-based styling as you can see when checking out the exsting themes in
-`styles/theme-*.scss`.
+Seven themes are available: Default, Black Satin, Polished Nature, Slate,
+Canvas, Mocha and Breeze. You can also set your own background color or
+image. Themes use BEM class names, so you can build your own on top of the
+existing ones in `styles/theme-*.scss`.
 
 <img alt="Default Dark Theme" src="images/screenshot-default-dark.png" width="400" /> <img alt="Black Satin Theme" src="images/screenshot-black-satin.png" width="400" /> <img alt="Polished Nature Theme" src="images/screenshot-nature.png" width="400" /> <img alt="Nature Theme with background" src="images/screenshot-nature-bg.png" width="400" />
 
 ### Setting Up Locally
 
-From there, you can install the project's dependencies by running:
+Install the dependencies:
 
 ```shell
 yarn install
 ```
 
-Finally, you can run your project locally with:
+Start the development server:
 
 ```shell
 yarn run dev
 ```
 
-Open your browser and visit <http://localhost:3000>, your project should be
-running! You can, if you want to, also import a test configuration using
-http://localhost:3000/setup?identifier=test-data
+Then open <http://localhost:3000>. To start with sample data, import the test
+configuration at http://localhost:3000/setup?identifier=test-data
 
 ### Dependencies
 
-Because of CORS we need an allow proxy to request data (RSS feed, ICAL, …) from
-external sources. An example written in PHP can be found at
-`docs/allowProxy.php` or at https://local-storage-storage.io/#proxy-request.
+Browsers block requests to other domains (CORS), so feeds, calendars and other
+external data are fetched through a small proxy. An example written in PHP is
+in `docs/allowProxy.php`, or see https://local-storage-storage.io/#proxy-request.
 
 ## Ideas
 
@@ -55,9 +79,9 @@ you an idea of where this software is heading.
 ### Improved offline support
 
 Next to the current settings and module configurations a module data storage
-can be introduced which is filled asynchronously by service workes in the
+can be introduced which is filled asynchronously by service workers in the
 background. Currently all module data (see feed, calendar) is only stored in
-the local state of the module components, which makes them volatile and prune
+the local state of the module components, which makes them volatile and prone
 to outages.
 
 ### Externally hosted modules
@@ -79,17 +103,9 @@ hard isolation. Note that loading remote code executes arbitrary JS with access
 to the decrypted, synced configuration — acceptable for self-hosting, but it
 should be pinned to trusted hosts.
 
-### Different environment modes
+### Mode-aware launcher
 
-It could make sense to show different modules in different envuironment modes,
-think of:
-
-- Work
-- Relax
-- Travelling
-- Vacation
-
-Those could be explicitly chosen, but also be based on time/date, location,
-and/or device.
-
-This will especially make sense for TODO lists and shown calendars.
+Modes exist in the portal today. The next step is a monorepo with the sync
+backend and an Android launcher that knows the same modes and replaces the
+swipe-right panel with a feed built from your Portalific modules. See
+[docs/environment-modes-monorepo-and-launcher.md](docs/environment-modes-monorepo-and-launcher.md).

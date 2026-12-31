@@ -15,20 +15,19 @@ export default function Welcome () {
     <div className='welcome'>
       <h1 className='welcome__title'>
         <span className='welcome__subtitle'>
-          Offline-first, privacy-focussed, open-source personal portal
+          Private, browser-based, open-source personal start page
         </span>
         <span className='welcome__main-title'>Portalific</span>
       </h1>
       <p className='welcome__intro'>
-        Portalific is an OpenSource browser based portal, displaying your feeds,
-        your calendars, and other information of personal relevance. It works
-        (almost{' '}
+        Portalific shows your feeds, calendars, todos and other things that
+        matter to you, arranged in columns. It runs in your browser and keeps
+        your data there (with{' '}
         <a href='#privacy' className='welcome__link'>
-          *
+          two exceptions
         </a>
-        ) entirely browser-based, so your data is safe and secure. For
-        cross-device synchronization you can optionally use a backend to
-        synchronize the data continuously between devices.
+        ). If you want the same portal on several devices, you can turn on
+        sync, which can store your configuration end-to-end encrypted.
       </p>
 
       <h2 className='welcome__section-title'>Get Started</h2>
@@ -43,8 +42,8 @@ export default function Welcome () {
           placeholder='Your name'
           className='welcome__input welcome__input--name'
         />
-        , there are various settings you can configure. Most importantly it is
-        about the number of <label htmlFor='columns'>columns</label> (
+        , start by choosing how many{' '}
+        <label htmlFor='columns'>columns</label> you want (
         <select
           type='text'
           name='columns'
@@ -58,9 +57,8 @@ export default function Welcome () {
           <option value='3'>3</option>
           <option value='4'>4</option>
         </select>
-        ) used for the portal and then the actual modules. Modules can be added
-        and configured in the settings dialog on the top-right and then moved by
-        drag and drop between those columns. If you like, you can, for example,
+        ). Then add modules in the settings dialog at the top right, and drag
+        them between columns to arrange them. To try it out, you can
         <button
           id='add-module'
           onClick={() => {
@@ -75,49 +73,75 @@ export default function Welcome () {
           }}
           className='welcome__button'
         >
-          add a watch module now
+          add a clock module
         </button>
-        . You can then configure the module in the settings dialog afterwards.
+        and adjust it in the settings dialog afterwards.
       </p>
       <p className='welcome__text'>
-        Right now there are not too many modules available, but in the end they
-        are just React components, so feel free to add addionational ones:
+        These modules are available. Each one is a plain React component, so
+        you can also write your own:
       </p>
       <ul className='welcome__module-list' role='list'>
         <li className='welcome__module-item'>
-          <h3 className='welcome__module-title'>Clock</h3>
+          <h3 className='welcome__module-title'>Feed Reader</h3>
           <p className='welcome__module-description'>
-            A simple clock including a date, optionally including an analogue
-            clock.
+            The latest posts from a set of RSS and Atom feeds.
           </p>
         </li>
         <li className='welcome__module-item'>
-          <h3 className='welcome__module-title'>Countdown</h3>
+          <h3 className='welcome__module-title'>Discover Feed</h3>
           <p className='welcome__module-description'>
-            Show countdowns to (for you) important days.
+            One ranked feed across many sources. It learns from
+            your likes and dislikes, lets you prioritise or hide
+            posts by keyword, and imports and exports OPML.
           </p>
         </li>
         <li className='welcome__module-item'>
           <h3 className='welcome__module-title'>Calendar</h3>
           <p className='welcome__module-description'>
-            Show appointments for the next seven days from a set of ICAL
+            Appointments for the next seven days from your iCal
             calendars.
           </p>
         </li>
         <li className='welcome__module-item'>
-          <h3 className='welcome__module-title'>Feed</h3>
+          <h3 className='welcome__module-title'>Todo list</h3>
           <p className='welcome__module-description'>
-            Show new post from a set of RSS and Atom feeds.
+            A simple todo list that syncs with the rest of your
+            portal.
+          </p>
+        </li>
+        <li className='welcome__module-item'>
+          <h3 className='welcome__module-title'>Clock</h3>
+          <p className='welcome__module-description'>
+            Time and date, optionally with an analogue clock.
+          </p>
+        </li>
+        <li className='welcome__module-item'>
+          <h3 className='welcome__module-title'>Countdown</h3>
+          <p className='welcome__module-description'>
+            Days left until the dates that matter to you.
+          </p>
+        </li>
+        <li className='welcome__module-item'>
+          <h3 className='welcome__module-title'>Morning Routine</h3>
+          <p className='welcome__module-description'>
+            A guided daily stretching routine with timers.
+          </p>
+        </li>
+        <li className='welcome__module-item'>
+          <h3 className='welcome__module-title'>Access Statistics</h3>
+          <p className='welcome__module-description'>
+            Visitor numbers for your own websites from a stats
+            endpoint.
           </p>
         </li>
       </ul>
 
       <h2 className='welcome__section-title'>Error Handling</h2>
       <p className='welcome__text'>
-        Since all data is fetched locally in your browser Portalific will also
-        show you errors directly in this screen. If a feed or calendar
-        can&apos;t be retrieved or something similar happens an error
-        notification will be show on the top right.
+        Portalific fetches everything in your browser, so it also shows you
+        errors right here. If a feed or calendar can&apos;t be loaded, a
+        notification appears at the top right.
         <button
           id='add-error'
           onClick={() => {
@@ -129,16 +153,16 @@ export default function Welcome () {
           }}
           className='welcome__button'
         >
-          Feel free to create an error
+          Create an example error
         </button>{' '}
-        to see how this would look like.
+        to see what that looks like.
       </p>
 
       <h2 className='welcome__section-title' id='privacy'>
         Privacy
       </h2>
       <p className='welcome__text'>
-        All data is, by default, stored only in your browser, in{' '}
+        By default, all your data stays in your browser, in{' '}
         <a
           className='welcome__link'
           href='https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage'
@@ -148,33 +172,32 @@ export default function Welcome () {
         .
       </p>
       <p className='welcome__text'>
-        Browsers don&apos;t allow to request data from foreign domains, though,{' '}
+        The first exception: browsers don&apos;t let a page load data from
+        other domains{' '}
         <a
           className='welcome__link'
           href='https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS'
         >
-          unless some very specific headers are set
+          unless those domains allow it
         </a>
-        . This is why requesting feeds or calendar data has to go through a
-        server-side proxy. This proxy, in theory, would allow to log all your
-        calendar and feed contents. The used implementation does not log
-        anything like this, and{' '}
+        , so feeds and calendars are fetched through a server-side proxy. In
+        theory, that proxy could log which feeds and calendars you load. Ours
+        doesn&apos;t, and its code{' '}
         <a
           className='welcome__link'
           href='https://github.com/kore/portalific/blob/main/docs/allowProxy.php'
         >
-          can be found in the code repository
+          is in the repository
         </a>
-        . If you want to be super safe, you should host Portalific yourself and
-        deploy your own allow-proxy.
+        . If you want to be completely sure, host Portalific and the proxy
+        yourself.
       </p>
       <p className='welcome__text'>
-        Optionally we allow for cross-device synchronozation of your Portalific
-        configuration. This will require your configuration to be stored on a
-        server. You must explicitly enable this, since it is
-        <strong> not</strong> enabled by default. Your configuration will be
-        stored encrypted even then, so nobody will be able to spy on your
-        configuration.
+        The second exception is sync between devices, which stores your
+        configuration on a server. It is <strong>off</strong> by default and
+        only runs if you turn it on. Set a password and your configuration is
+        encrypted before it leaves your browser, so the server can&apos;t read
+        it.
       </p>
     </div>
   )
