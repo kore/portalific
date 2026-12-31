@@ -3,6 +3,7 @@
 import fs from 'fs'
 import Parser from 'rss-parser'
 import mapFeedItems from '../modules/Feed/mapFeedItems'
+import markFeedRead from '../modules/Feed/markFeedRead'
 
 const feeds = fs.readdirSync('./test/feeds').map((fileName) => {
   return {
@@ -12,6 +13,38 @@ const feeds = fs.readdirSync('./test/feeds').map((fileName) => {
 })
 
 const testStartDate = new Date()
+
+describe('marking a feed as read', () => {
+  const items = [
+    { id: 'a1', source: 'A' },
+    { id: 'b1', source: 'B' },
+    { id: 'a2', source: 'A' },
+    { id: 'c1', source: 'C' }
+  ]
+
+  it('keeps read entries from other feeds without marking their unread entries', () => {
+    const read = ['a1', 'b1']
+    const updated = markFeedRead(items, read, 'B')
+    expect(updated).toEqual(['a1', 'b1'])
+    expect(markFeedRead(items, updated, 'A')).toEqual(['a1', 'b1', 'a2'])
+    expect(read).toEqual(['a1', 'b1'])
+  })
+
+  it('can mark feeds in succession without a previous read list', () => {
+    const read = markFeedRead(items, undefined, 'A')
+    expect(read).toEqual(['a1', 'a2'])
+    expect(markFeedRead(items, read, 'B')).toEqual(['a1', 'b1', 'a2'])
+  })
+
+  it('keeps recent history for missing entries bounded', () => {
+    const read = Array.from({ length: 257 }, (_, i) => String(i))
+    expect(markFeedRead(items, read, 'B')).toEqual([...read.slice(1), 'b1'])
+  })
+
+  it('still marks all current entries when no feed is selected', () => {
+    expect(markFeedRead(items, ['old'])).toEqual(['a1', 'b1', 'a2', 'c1'])
+  })
+})
 
 describe.each(feeds)('A feed', (feed) => {
   it(`${feed.name} is parsed`, async () => {

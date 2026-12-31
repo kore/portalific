@@ -8,6 +8,7 @@ import {
 import axios from 'axios'
 import Parser from 'rss-parser'
 import mapFeedItems from './mapFeedItems'
+import markFeedRead from './markFeedRead'
 import resolveAllPromises from '../../utils/resolveAllPromises'
 import useStore, { API_AUTH_HEADER } from '../../utils/store'
 import { useShallow } from 'zustand/react/shallow'
@@ -87,19 +88,10 @@ export default function Feed ({
   }
 
   const markRead = (source = null) => {
-    configuration.read = feedItems
-      .filter((item) => {
-        if (source === null) {
-          return true
-        }
-
-        return item.source === source
-      })
-      .map((item) => {
-        return item.id
-      })
-
-    updateModuleConfiguration({ ...configuration })
+    updateModuleConfiguration({
+      ...configuration,
+      read: markFeedRead(feedItems, configuration.read, source)
+    })
   }
 
   useEffect(() => {
