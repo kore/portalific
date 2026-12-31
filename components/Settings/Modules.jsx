@@ -11,6 +11,7 @@ import useStore from '../../utils/store'
 import { useShallow } from 'zustand/react/shallow'
 
 const availableModules = {
+  weather: lazy(() => import('../../modules/Weather/Configuration')),
   clock: lazy(() => import('../../modules/Clock/Configuration')),
   countdown: lazy(() => import('../../modules/Countdown/Configuration')),
   feed: lazy(() => import('../../modules/Feed/Configuration')),
@@ -84,14 +85,15 @@ export default function ModulesManager () {
               className='settings__input'
             >
               <option value='none'>Select Module Type</option>
+              <option value='webStats'>Access Statistics</option>
               <option value='calendar'>Calendar</option>
               <option value='clock'>Clock</option>
               <option value='countdown'>Countdown</option>
-              <option value='feed'>Feed Reader</option>
               <option value='discover'>Discover Feed</option>
-              <option value='todo'>Todo list</option>
+              <option value='feed'>Feed Reader</option>
               <option value='morningRoutine'>Morning Routine</option>
-              <option value='webStats'>Access Statistics</option>
+              <option value='todo'>Todo list</option>
+              <option value='weather'>Weather</option>
             </select>
           </div>
 

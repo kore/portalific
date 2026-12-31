@@ -9,6 +9,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { resolveActiveMode } from '../utils/modeResolver'
 
 const availableModules = {
+  weather: lazy(() => import('../modules/Weather')),
   clock: lazy(() => import('../modules/Clock')),
   countdown: lazy(() => import('../modules/Countdown')),
   feed: lazy(() => import('../modules/Feed')),

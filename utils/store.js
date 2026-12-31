@@ -3,6 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import axios from 'axios'
 import debounce from 'debounce'
 import { encryptData, decryptData } from '../utils/encryption'
+import { forecastUrl } from '../modules/Weather/forecast'
 
 export const API_URL = 'https://local-storage-storage.io/api/portalific/'
 export const API_AUTH_HEADER = {
@@ -56,7 +57,7 @@ const sanitizeModules = (modules) => {
 // Error slot prefixes which can be derived from the current module
 // configuration. Slots with any other prefix (sync:… for example) have no
 // counterpart in the module list and are never pruned.
-const MANAGED_ERROR_PREFIXES = ['module:', 'feed:', 'calendar:']
+const MANAGED_ERROR_PREFIXES = ['module:', 'feed:', 'calendar:', 'weather:']
 
 // All error slot keys the current module configuration could produce
 const activeErrorKeys = (modules) => {
@@ -67,6 +68,10 @@ const activeErrorKeys = (modules) => {
     .filter((module) => module && module.type)
     .forEach((module) => {
       keys.add(`module:${module.id}`)
+      if (module.type === 'weather') {
+        const url = forecastUrl(module.latitude, module.longitude)
+        if (url) keys.add(`weather:${url}`)
+      }
       ;(module.feeds ?? []).forEach((feed) => keys.add(`feed:${feed.feed}`))
       ;(module.calendars ?? []).forEach((calendar) =>
         keys.add(`calendar:${calendar.calendar}`)
@@ -76,7 +81,7 @@ const activeErrorKeys = (modules) => {
   return keys
 }
 
-// Drop error slots whose source (module, feed, calendar) no longer exists –
+// Drop error slots whose source no longer exists –
 // nothing would ever clear those again, since they are not fetched any more
 const pruneErrors = (modules, errors) => {
   const active = activeErrorKeys(modules)

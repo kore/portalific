@@ -74,7 +74,7 @@ you an idea of where this software is heading.
 
 ### Modules to create
 
-- [ ] Simple weather module
+- [x] Simple weather module
 
 ### Feed suggestions in Discover
 
