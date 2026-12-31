@@ -1782,7 +1782,6 @@ a {
   }
 
   &__mark-read-menu {
-    position: relative;
     display: inline-block;
     text-align: left;
   }
@@ -1829,11 +1828,9 @@ a {
       color: var(--color-bg);
     }
 
-    &:focus {
-      outline: none;
-      ring: 2px solid var(--color-white-80);
-      ring-offset: 2px;
-      ring-offset-color: var(--color-primary-900);
+    &:focus-visible {
+      outline: 2px solid var(--color-text);
+      outline-offset: 2px;
     }
   }
 
@@ -1843,9 +1840,9 @@ a {
   }
 
   &__dropdown-menu {
-    position: absolute;
-    right: 0;
-    margin-top: var(--spacing-sm);
+    --anchor-gap: var(--spacing-sm);
+    --anchor-padding: var(--spacing-sm);
+    z-index: 10;
     width: 14rem;
     transform-origin: top right;
     border-radius: var(--radius-sm);
@@ -1869,12 +1866,16 @@ a {
   &__dropdown-item {
     display: block;
     width: 100%;
+    overflow-wrap: anywhere;
     padding: var(--spacing-xs) var(--spacing-md);
     text-align: left;
     font-size: 0.875rem;
 
-    &:hover {
+    &:hover,
+    &[data-focus] {
       background-color: var(--color-gray-100);
+      outline: 2px solid var(--color-text);
+      outline-offset: -2px;
     }
   }
 
