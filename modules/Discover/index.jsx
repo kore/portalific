@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import axios from 'axios'
 import Parser from 'rss-parser'
+import { Menu } from '@headlessui/react'
 import {
   ArrowPathIcon,
   HandThumbUpIcon,
   HandThumbDownIcon,
-  NewspaperIcon
+  NewspaperIcon,
+  EllipsisVerticalIcon,
+  XMarkIcon
 } from '@heroicons/react/24/outline'
 import Modal from '../../components/Modal'
 import resolveAllPromises from '../../utils/resolveAllPromises'
@@ -229,6 +232,13 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
     window.setTimeout(() => feedback(item, 'like', { weight: 0.5 }), 100)
   }
 
+  // Drop just dismisses the card — no training. For "I've seen enough of this
+  // topic for today" where you don't want the classifier to learn against it.
+  const drop = (item) => {
+    const nextDismissed = [...dismissed, item.id].slice(-DISMISSED_CAP)
+    updateModuleConfiguration({ ...configuration, dismissed: nextDismissed })
+  }
+
   const title = configuration.title || 'Discover'
   const hasSources = sources.length > 0
   const unread = scored.length
@@ -298,11 +308,11 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
                     src={img}
                     alt=''
                     loading='lazy'
-                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                    onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }}
                   />
                 </a>
               )}
-              <div className='discover__body'>
+              <div className='discover__title-row'>
                 <a
                   href={item.link} target='_blank' rel='noreferrer'
                   className='discover__card-title'
@@ -310,31 +320,49 @@ export default function Discover ({ configuration, updateModuleConfiguration }) 
                 >
                   {item.title}
                 </a>
-                <div className='discover__meta'>
-                  <span className='discover__source'>{item.source || hostOf(item.link)}</span>
-                  <span className='discover__dot' aria-hidden='true'>·</span>
-                  <span className='discover__age'>{age}</span>
-                </div>
+                <Menu as='div' className='discover__menu'>
+                  <Menu.Button className='discover__menu-button' title='Actions'>
+                    <EllipsisVerticalIcon className='discover__menu-icon' aria-hidden='true' />
+                    <span className='sr-only'>Actions</span>
+                  </Menu.Button>
+                  <Menu.Items className='discover__menu-items'>
+                    <Menu.Item>
+                      <button
+                        type='button'
+                        className='discover__menu-item'
+                        onClick={() => feedback(item, 'like', { dismiss: false })}
+                      >
+                        <HandThumbUpIcon className='discover__menu-item-icon' aria-hidden='true' />
+                        Like — more like this
+                      </button>
+                    </Menu.Item>
+                    <Menu.Item>
+                      <button
+                        type='button'
+                        className='discover__menu-item'
+                        onClick={() => feedback(item, 'dislike', { dismiss: true })}
+                      >
+                        <HandThumbDownIcon className='discover__menu-item-icon' aria-hidden='true' />
+                        Dislike — less like this
+                      </button>
+                    </Menu.Item>
+                    <Menu.Item>
+                      <button
+                        type='button'
+                        className='discover__menu-item'
+                        onClick={() => drop(item)}
+                      >
+                        <XMarkIcon className='discover__menu-item-icon' aria-hidden='true' />
+                        Drop — just hide
+                      </button>
+                    </Menu.Item>
+                  </Menu.Items>
+                </Menu>
               </div>
-              <div className='discover__actions'>
-                <button
-                  type='button'
-                  className='discover__action discover__action--dislike'
-                  title='Not interested — show less like this'
-                  onClick={() => feedback(item, 'dislike', { dismiss: true })}
-                >
-                  <HandThumbDownIcon className='discover__action-icon' aria-hidden='true' />
-                  <span className='sr-only'>Dislike</span>
-                </button>
-                <button
-                  type='button'
-                  className='discover__action discover__action--like'
-                  title='More like this'
-                  onClick={() => feedback(item, 'like', { dismiss: false })}
-                >
-                  <HandThumbUpIcon className='discover__action-icon' aria-hidden='true' />
-                  <span className='sr-only'>Like</span>
-                </button>
+              <div className='discover__meta'>
+                <span className='discover__source'>{item.source || hostOf(item.link)}</span>
+                <span className='discover__dot' aria-hidden='true'>·</span>
+                <span className='discover__age'>{age}</span>
               </div>
             </li>
           )
